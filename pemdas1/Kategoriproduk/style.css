@@ -1,0 +1,406 @@
+html {
+    scroll-behavior: smooth;
+}
+/* navbar css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+:root {
+    --primary-color: #FFC193;
+    --white: #ffffff;
+    --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    --text-light: #666;
+}
+
+.navbar {
+    background-color: rgba(95, 122, 99, 0.82);
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    height: auto;
+    width: 100%;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 10px;
+}
+
+.nav-logo span {
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-style: italic;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 15px;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.nav-logo span:hover {
+    color: #1E3F20; /* Berubah jadi hijau tua saat disentuh */
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    background-color: var(--hijau-sage);   
+    color: #fff;              
+    border-color: #333;
+}
+
+/* Sembunyikan Checkbox asli */
+#check {
+    display: none;
+}
+
+/* Styling Ikon Hamburger */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 1001;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    transition: 0.3s;
+}
+
+/* --- Responsive Layout (HP) --- */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed; /* Menutup layar dengan lebih stabil */
+        top: 70px;
+        left: -100%; /* Sembunyikan di kiri */
+        flex-direction: column;
+        background-color: rgba(255, 255, 255, 0.9);
+        width: 60%;
+        height: 100vh; /* Menu memenuhi layar ke bawah */
+        text-align: left;
+        transition: all 0.5s ease;
+        padding-top: 50px;
+    }
+
+    .nav-menu li {
+        margin: 20px 0;
+    }
+
+    /* TRIK UTAMA: Jika checkbox dicentang, pindahkan nav-menu ke kanan */
+    #check:checked ~ .nav-menu {
+        left: 0;
+    }
+
+    /* Opsional: Animasi Hamburger jadi X saat dicentang */
+    #check:checked ~ .menu-toggle .bar:nth-child(2) {
+        opacity: 0;
+    }
+    #check:checked ~ .menu-toggle .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    #check:checked ~ .menu-toggle .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+/* --- Variabel Warna Bertema Ungu Lavender Lembut --- */
+:root {
+    --text-main: #3C3341;
+    --text-sub: #7A727E;
+    --hijau-tua: #1E3F20;
+    --hijau-sage: #8DAA91;
+}
+
+body {
+    background-color: #FAFAFA;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-main);
+    margin: 0;
+}
+
+/* ================= 1. BANNER JUDUL ================= */
+.category-banner {
+    background: #C0E1D2;
+    padding: 50px 10%;
+    text-align: center;
+    border-bottom: 1px solid rgba(108, 74, 133, 0.05);
+}
+
+.banner-content h1 {
+    color: var(--hijau-tua);
+    font-size: 32px;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+
+.banner-content p {
+    color: var(--text-sub);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ================= MAIN LAYOUT WRAPPER ================= */
+.category-layout-container {
+    display: flex;
+    padding: 40px 5%;
+    gap: 30px;
+}
+
+/* ================= LOGIKA ENGINE FILTER CSS (KATEGORI & MOMEN) ================= */
+input[name="category-filter"] {
+    display: none;
+}
+
+/* Sembunyikan Produk Sesuai Kategori */
+#bouquet:checked ~ .product-content-area .cat-prod-card:not(.p-bouquet),
+#meja:checked ~ .product-content-area .cat-prod-card:not(.p-meja),
+#standing:checked ~ .product-content-area .cat-prod-card:not(.p-standing),
+#box:checked ~ .product-content-area .cat-prod-card:not(.p-box) {
+    display: none;
+}
+
+/* Sembunyikan Produk Sesuai Momen */
+#birthday:checked ~ .product-content-area .cat-prod-card:not(.m-birthday),
+#anniversary:checked ~ .product-content-area .cat-prod-card:not(.m-anniversary),
+#graduation:checked ~ .product-content-area .cat-prod-card:not(.m-graduation),
+#wedding:checked ~ .product-content-area .cat-prod-card:not(.m-wedding) {
+    display: none;
+}
+
+/* Ubah Warna Menu Sidebar saat Aktif/Diklik */
+#all:checked ~ .filter-sidebar label[for="all"],
+#bouquet:checked ~ .filter-sidebar label[for="bouquet"],
+#meja:checked ~ .filter-sidebar label[for="meja"],
+#standing:checked ~ .filter-sidebar label[for="standing"],
+#box:checked ~ .filter-sidebar label[for="box"],
+#birthday:checked ~ .filter-sidebar label[for="birthday"],
+#anniversary:checked ~ .filter-sidebar label[for="anniversary"],
+#graduation:checked ~ .filter-sidebar label[for="graduation"],
+#wedding:checked ~ .filter-sidebar label[for="wedding"] {
+    background-color: var(--hijau-sage);
+    color: var(--hijau-tua);
+    font-weight: 600;
+}
+
+/* ================= 2. SIDEBAR FILTER STYLING ================= */
+.filter-sidebar {
+    flex: 0 0 260px;
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    height: fit-content;
+}
+
+.filter-group {
+    margin-bottom: 25px;
+}
+
+.filter-group h3 {
+    font-size: 14px;
+    color: var(--text-main);
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    border-bottom: 1px solid #F0F0F0;
+    padding-bottom: 8px;
+}
+
+.filter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.filter-list li {
+    padding: 0 !important;
+}
+
+.filter-list li label {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text-sub);
+    cursor: pointer;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.2s;
+}
+
+.filter-list li label:hover {
+    background-color: var(--hijau-sage);
+    color: var(--hijau-tua);
+}
+
+/* Styling Input Slider */
+.price-slider { 
+    width: 100%; 
+    accent-color: var(--hijau-tua); 
+    margin-top: 10px;
+}
+.price-labels { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 11px; 
+    color: var(--text-sub); 
+    margin-top: 8px; 
+}
+
+/* ================= 3. MAIN PRODUCT GRID AREA ================= */
+.product-content-area { flex: 1; }
+.product-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.product-count-text { font-size: 13px; color: var(--text-sub); }
+.sort-options { display: flex; align-items: center; gap: 15px; }
+.sort-select { padding: 8px 15px; border-radius: 8px; border: 1px solid #E0E0E0; font-size: 13px; background: white; }
+.view-toggle button { background: white; border: 1px solid #E0E0E0; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.view-toggle button.active { background: var(--hijau-tua); color: var(--hijau-tua); border-color: var(--hijau-tua); }
+
+/* Grid Setting 3 Kolom */
+.category-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.cat-prod-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border: 1px solid #F3F3F3;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cat-prod-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+
+
+/* Badges & Wishlist */
+.badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: bold; color: white; }
+.badge.best-seller { background: var(--lavender-dark); }
+.badge.hot { background: #FF6B6B; }
+.badge.new { background: #4ECDC4; }
+.wishlist-btn { position: absolute; top: 12px; right: 12px; background: white; border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+/* Info Card & Tombol +Keranjang */
+.cat-prod-info { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+.cat-tag { font-size: 11px; color: var(--text-sub); margin: 0 0 5px 0; }
+.cat-prod-info h3 { font-size: 14px; margin: 0 0 8px 0; color: var(--text-main); font-weight: 600; line-height: 1.4; }
+.cat-price { font-size: 16px; font-weight: bold; color: var(--hijau-tua); margin: 0 0 8px 0; }
+.cat-rating { font-size: 11px; color: #FFB020; margin-bottom: 15px; }
+.cat-rating span { color: #999; }
+
+
+.btn-add-cart {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--hijau-tua);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: auto;
+    transition: all 0.2s;
+    /* Hasil gabungan baru di bawah ini */
+    text-decoration: none; 
+    display: inline-block; 
+    text-align: center;
+    box-sizing: border-box; /* Tambahan wajib agar tombol tidak meluber keluar card */
+}
+
+
+.cat-prod-card:hover .btn-add-cart { background-color: var(--hijau-sage); color: white; }
+
+/* ================= 4. VALUE BAR ================= */
+.value-bar-container { display: flex; justify-content: space-between; background: white; margin: 20px 10% 40px 10%; padding: 20px 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+.value-item { display: flex; align-items: center; gap: 15px; }
+.v-icon { font-size: 24px; background: var(--white); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.value-item h4 { margin: 0; font-size: 13px; color: var(--text-main); }
+.value-item p { margin: 2px 0 0 0; font-size: 11px; color: var(--text-sub); }
+
+
+/* ================= 6. FOOTER ================= */
+.footer-section { background-color: var(--hijau-tua); color: #ffffff; padding: 60px 10% 20px 10%; font-size: 13px; }
+.footer-container { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+.footer-col { flex: 1; min-width: 150px; }
+.footer-about { flex: 1.5; }
+.logo-text h2 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+.logo-text .tagline { margin: 0; font-size: 10px; font-style: italic; opacity: 0.7; }
+.footer-desc { line-height: 1.6; opacity: 0.8; margin: 15px 0; }
+.social-icons { display: flex; gap: 12px; }
+.social-link { text-decoration: none; font-size: 16px; background: rgba(255, 255, 255, 0.1); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: background 0.3s; }
+.social-link:hover { background: var(--hijau-sage); }
+.footer-col h3 { font-size: 14px; margin-top: 0; margin-bottom: 20px; letter-spacing: 1px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a { color: #ffffff; text-decoration: none; opacity: 0.7; transition: all 0.3s; }
+.footer-col ul li a:hover { opacity: 1; padding-left: 5px; }
+.footer-contact p { margin: 0 0 15px 0; opacity: 0.8; }
+.footer-bottom { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 11px; opacity: 0.6; }
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 1024px) {
+    .category-layout-container { flex-direction: column; }
+    .filter-sidebar { flex: none; width: 100%; box-sizing: border-box; }
+    .category-product-grid { grid-template-columns: repeat(2, 1fr); }
+    .value-bar-container, .newsletter-banner-box { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .news-input-group { width: 100%; }
+}
+
